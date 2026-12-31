@@ -81,12 +81,12 @@
       <div class="container">
         <h2 class="section-title">Sistem yang sudah berjalan nyata</h2>
         <p class="section-intro">
-          Dua proyek berikut dipakai langsung di lapangan, bukan sekadar latihan tampilan. Seluruh nama, nominal, dan nomor pada pratinjau di bawah menggunakan data tiruan demi menjaga privasi pengguna asli.
+          Empat modul dan aplikasi berikut dipakai langsung di lapangan, bukan sekadar latihan tampilan. Tiga modul pertama adalah bagian dari ekosistem operasional lembaga pendidikan yang bisa dipesan utuh maupun terpisah sesuai kebutuhan usaha Anda. Seluruh nama, nominal, dan nomor pada pratinjau menggunakan data tiruan.
         </p>
 
         <article class="case-study">
           <div class="case-header">
-            <h3>Sistem Absensi, Perizinan &amp; Dual Bot WhatsApp Lembaga Pendidikan</h3>
+            <h3>1. Sistem Web Absensi Multi-Peran &amp; Mesin Sidik Jari</h3>
             <span class="status-tag status-live">Dipakai harian</span>
           </div>
 
@@ -95,22 +95,102 @@
               <dl class="case-facts">
                 <div>
                   <dt>Masalah awal</dt>
-                  <dd>Rekap kehadiran dari mesin sidik jari, pengajuan izin pulang atau sakit, dan pengingat jadwal pengajar sebelumnya masih serba manual — rawan selip dan menyita jam kerja pengurus.</dd>
+                  <dd>Rekap kehadiran dari mesin sidik jari dan input manual pengajar sebelumnya terpisah-pisah, rawan selip, dan makan waktu berhari-hari setiap akhir bulan.</dd>
                 </div>
                 <div>
                   <dt>Yang dibangun</dt>
                   <dd>
                     <ul class="clean-list">
-                      <li>Dua mesin sidik jari fisik menyetor data scan otomatis ke server 24 jam.</li>
-                      <li>Lima halaman web terpisah sesuai peran (Wali, Pengajar, Petugas Keamanan, Admin, dan Lobi) yang ringan dibuka di HP.</li>
-                      <li>Dua Bot WhatsApp otomatis untuk pengingat jadwal, verifikasi izin beserta bukti bayar QRIS, serta cetak surat resmi.</li>
-                      <li>Asisten AI baca-saja khusus Admin untuk menanyakan rekap cepat tanpa risiko data terubah.</li>
+                      <li>Lima portal web terpisah sesuai hak akses (Wali, Pengajar, Petugas Keamanan, Admin, dan Lobi) yang ringan dibuka di HP.</li>
+                      <li>Integrasi 2 mesin sidik jari fisik yang otomatis menyetor data scan real-time ke server 24 jam, ditambah alat portable Windows untuk kelola mesin tanpa install database rumit.</li>
+                      <li>Gembok arsip antar semester agar catatan lama tidak bergeser, serta unduh laporan bulanan ke Excel sekali klik.</li>
                     </ul>
                   </dd>
                 </div>
                 <div>
                   <dt>Hasil di lapangan</dt>
-                  <dd>Melayani operasional harian 80+ peserta aktif dan puluhan pengajar; laporan bulanan hingga akhir semester terkunci aman dan siap diunduh ke Excel.</dd>
+                  <dd>Dipakai harian untuk 80+ peserta aktif dan puluhan pengajar. Untuk usaha atau bimbel tanpa mesin sidik jari, modul web absennya tetap bisa berjalan penuh lewat HP.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="preview-card" aria-label="Pratinjau tabel rekap harian menggunakan data tiruan">
+              <div class="preview-head">
+                <strong>Rekap Harian · Simulasi</strong>
+                <span class="lock-pill">Arsip Sem 1 terkunci</span>
+              </div>
+              <div class="mini-table-wrap">
+                <table class="mini-table">
+                  <thead>
+                    <tr>
+                      <th>Nama</th>
+                      <th>Sesi Pagi</th>
+                      <th>Sesi Malam</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Ahmad Fauzi</td>
+                      <td class="mono-cell">05:24</td>
+                      <td class="mono-cell">19:42</td>
+                      <td><span class="cell-pill cell-ok">Hadir</span></td>
+                    </tr>
+                    <tr>
+                      <td>Siti Rahma</td>
+                      <td class="mono-cell">05:19</td>
+                      <td class="mono-cell">19:38</td>
+                      <td><span class="cell-pill cell-ok">Hadir</span></td>
+                    </tr>
+                    <tr>
+                      <td>Budi Santoso</td>
+                      <td class="mono-cell">—</td>
+                      <td class="mono-cell">—</td>
+                      <td><span class="cell-pill cell-warn">Izin Sah</span></td>
+                    </tr>
+                    <tr>
+                      <td>Nadia Putri</td>
+                      <td class="mono-cell">05:28</td>
+                      <td class="mono-cell">Belum mulai</td>
+                      <td><span class="cell-pill cell-neutral">Menunggu</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="preview-foot">
+                <span>Sinkron otomatis · Export Excel siap</span>
+                <span class="mono-text">84 aktif</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-study">
+          <div class="case-header">
+            <h3>2. Bot WhatsApp Otomatis, Persetujuan Admin &amp; QRIS</h3>
+            <span class="status-tag status-live">Bisa dipesan terpisah</span>
+          </div>
+
+          <div class="case-body-grid">
+            <div class="case-copy">
+              <dl class="case-facts">
+                <div>
+                  <dt>Masalah awal</dt>
+                  <dd>Pengingat jadwal pengajar, pemeriksaan bukti transfer izin, dan pemberian kabar ke wali atau pelanggan masih diketik manual satu per satu lewat WhatsApp.</dd>
+                </div>
+                <div>
+                  <dt>Yang dibangun</dt>
+                  <dd>
+                    <ul class="clean-list">
+                      <li>Dua Bot WhatsApp terpisah sesuai peran agar antrean pengingat dan antrean persetujuan tidak saling bertabrakan.</li>
+                      <li>Alur verifikasi izin dan bukti bayar QRIS: pesan disiapkan otomatis, namun tetap menunggu persetujuan admin sebelum terkirim.</li>
+                      <li>Cetak surat izin resmi otomatis, antrean pesan berjeda anti-spam, pagar anti-pesan ganda, dan ekspor buku kontak sekali klik.</li>
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Cocok juga untuk UMKM</dt>
+                  <dd>Pola yang sama langsung bisa dipakai untuk notifikasi perubahan status pesanan (diterima, diproses, selesai), pengingat jadwal servis, atau tagihan rutin pelanggan.</dd>
                 </div>
               </dl>
             </div>
@@ -162,7 +242,64 @@
 
         <article class="case-study">
           <div class="case-header">
-            <h3>Aplikasi Android Pengatur Jadwal, Keuangan &amp; Target (Be Better)</h3>
+            <h3>3. Asisten AI Admin Pembaca Rekap Data</h3>
+            <span class="status-tag status-apk">Mode baca-saja aman</span>
+          </div>
+
+          <div class="case-body-grid">
+            <div class="case-copy">
+              <dl class="case-facts">
+                <div>
+                  <dt>Masalah awal</dt>
+                  <dd>Saat pimpinan atau admin perlu jawaban cepat dari ratusan baris laporan bulanan, menyaring tabel satu per satu di HP terasa lambat dan melelahkan.</dd>
+                </div>
+                <div>
+                  <dt>Yang dibangun</dt>
+                  <dd>
+                    <ul class="clean-list">
+                      <li>Kolom chat asisten AI khusus di dalam portal Admin yang menjawab pertanyaan rekap memakai bahasa sehari-hari.</li>
+                      <li>Terhubung lewat server perantara privat sehingga kunci API AI tidak pernah terbuka di halaman web.</li>
+                      <li>Dibatasi ketat pada mode baca-saja dan hanya bisa diakses akun Admin terverifikasi, sehingga AI mustahil menghapus atau mengubah data asli.</li>
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Nilai bagi pemilik usaha</dt>
+                  <dd>Ringkasan performa harian, daftar tunggakan, atau catatan ketidakhadiran bisa ditanyakan langsung seperti bertanya ke staf admin.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="preview-card" aria-label="Pratinjau percakapan Asisten AI Admin dengan data tiruan">
+              <div class="preview-head">
+                <strong>Asisten AI Admin · Simulasi</strong>
+                <span class="lock-pill">Baca-saja</span>
+              </div>
+              <div class="ai-chat">
+                <div class="ai-msg ai-user">
+                  <span class="ai-role">Admin</span>
+                  <p>Tolong rangkum siapa saja yang ketidakhadirannya mendekati batas 15% bulan ini.</p>
+                </div>
+                <div class="ai-msg ai-reply">
+                  <span class="ai-role">Asisten AI · Rekap Terverifikasi</span>
+                  <p>Ditemukan 2 peserta (data tiruan) yang perlu perhatian:</p>
+                  <ul class="ai-list">
+                    <li><strong>Budi Santoso (Kelas B)</strong> — 14,2% (1 kali lagi melewati batas)</li>
+                    <li><strong>Rizky Pratama (Kelas A)</strong> — 16,5% (perlu konfirmasi wali)</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="preview-foot">
+                <span>Hanya baca data · Tidak bisa ubah database</span>
+                <span class="mono-text">Akun Admin</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-study">
+          <div class="case-header">
+            <h3>4. Aplikasi Android Pengatur Jadwal, Keuangan &amp; Target (Be Better)</h3>
             <span class="status-tag status-apk">APK Android 3,5 MB</span>
           </div>
 
