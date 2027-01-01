@@ -54,14 +54,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 .app-shell {
   width: 100%;
-  max-width: 440px;
   min-height: 100dvh;
   margin: 0 auto;
   background: var(--bg-surface);
   display: flex;
   flex-direction: column;
   position: relative;
-  box-shadow: 0 0 0 1px var(--border-subtle);
 }
 
 /* TOPBAR */
@@ -813,7 +811,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
-  max-width: 440px;
   background: var(--bg-card);
   border-top: 1.5px solid var(--border-subtle);
   display: grid;
@@ -864,7 +861,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 .modal-sheet {
   width: 100%;
-  max-width: 440px;
   max-height: 90dvh;
   background: var(--bg-card);
   border-radius: 18px 18px 0 0;
@@ -982,7 +978,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 28px);
-  max-width: 412px;
   background: var(--ink-primary);
   color: #FFFFFF;
   padding: 12px 14px;
@@ -991,6 +986,20 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   font-weight: 600;
   z-index: 60;
   text-align: center;
+}
+
+@media (min-width: 600px) {
+  .app-shell {
+    max-width: 460px;
+    box-shadow: 0 0 0 1px var(--border-subtle);
+  }
+  .bottom-nav,
+  .modal-sheet {
+    max-width: 460px;
+  }
+  .toast {
+    max-width: 432px;
+  }
 }
 
 @media (max-width: 360px) {

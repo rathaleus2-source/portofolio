@@ -152,8 +152,9 @@
         const dpBadge = room.bookingNext
           ? `<span class="pill pill-warn">DP: ${esc(room.bookingNext.name)}</span>`
           : "";
+        const cardStatus = st.code === "telat" || st.daysLeft === 0 ? "telat" : st.code;
         return `
-          <button type="button" class="room-card status-${esc(st.code)}" data-open-room="${esc(room.id)}">
+          <button type="button" class="room-card status-${esc(cardStatus)}" data-open-room="${esc(room.id)}">
             <div class="room-top">
               <span class="room-num">Kamar ${esc(room.number)}</span>
               <span class="room-type-tag">${esc(typeLabel)}</span>
