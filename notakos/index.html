@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F5132">
+  <title>NotaKos — Catatan Kos Ringan &amp; Offline</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-mark" aria-hidden="true">NK</div>
+        <div class="brand-text">
+          <h1 id="headerKosName" class="kos-title">Kos Melati</h1>
+          <p class="kos-subtitle">
+            <span class="offline-dot" aria-hidden="true"></span>
+            Offline di HP · Tanpa Login
+          </p>
+        </div>
+      </div>
+      <button type="button" id="btnQuickAddRoom" class="btn-topbar">+ Kamar</button>
+    </header>
+
+    <main class="main-content">
+      <!-- LAYAR 1: DENAH KAMAR & ALARM JATUH TEMPO -->
+      <section id="viewRooms" class="view-panel is-active" aria-label="Denah Kamar">
+        <div class="kpi-strip" aria-label="Ringkasan Kos">
+          <div class="kpi-item">
+            <span class="kpi-label">Terisi</span>
+            <strong id="kpiOccupied" class="kpi-value">0/0</strong>
+          </div>
+          <div class="kpi-item kpi-alert">
+            <span class="kpi-label">Perlu Tagih</span>
+            <strong id="kpiDue" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">Masuk Bln Ini</span>
+            <strong id="kpiMonthIn" class="kpi-value">Rp 0</strong>
+          </div>
+        </div>
+
+        <section id="urgentSection" class="urgent-box" aria-label="Pengingat Jatuh Tempo">
+          <div class="section-head">
+            <h2>Segera Tagih</h2>
+            <span id="urgentCountBadge" class="pill pill-danger">0 kamar</span>
+          </div>
+          <div id="urgentList" class="urgent-list"></div>
+        </section>
+
+        <section class="rooms-section" aria-label="Daftar Kamar">
+          <div class="section-head">
+            <h2>Denah Kamar</h2>
+            <span id="roomsTotalBadge" class="muted-text">0 kamar</span>
+          </div>
+
+          <div class="filter-row" role="tablist" aria-label="Saring status kamar">
+            <button type="button" class="filter-chip is-active" data-filter="semua">Semua</button>
+            <button type="button" class="filter-chip" data-filter="tagih">Perlu Tagih</button>
+            <button type="button" class="filter-chip" data-filter="lunas">Lunas</button>
+            <button type="button" class="filter-chip" data-filter="dp">Booking DP</button>
+            <button type="button" class="filter-chip" data-filter="kosong">Kosong</button>
+          </div>
+
+          <div id="roomGrid" class="room-grid"></div>
+        </section>
+      </section>
+
+      <!-- LAYAR 2: KEUANGAN & BRANKAS DATA SENDIRI -->
+      <section id="viewFinance" class="view-panel" aria-label="Keuangan dan Brankas Data">
+        <div class="finance-summary">
+          <div class="section-head">
+            <h2>Rekap Keuangan</h2>
+            <select id="financePeriodSelect" class="period-select" aria-label="Pilih periode laporan">
+              <option value="all">Semua Waktu</option>
+            </select>
+          </div>
+          <p class="period-note">Riwayat transaksi tidak dibatasi 3 bulan atau 1 tahun.</p>
+
+          <div class="finance-grid">
+            <div class="fin-metric fin-in">
+              <span class="fin-label">Pemasukan Sewa</span>
+              <strong id="finTotalIn" class="fin-val">Rp 0</strong>
+            </div>
+            <div class="fin-metric fin-out">
+              <span class="fin-label">Pengeluaran Kos</span>
+              <strong id="finTotalOut" class="fin-val">Rp 0</strong>
+            </div>
+            <div class="fin-metric fin-net">
+              <span class="fin-label">Untung Bersih</span>
+              <strong id="finNet" class="fin-val">Rp 0</strong>
+            </div>
+          </div>
+
+          <div class="finance-actions">
+            <button type="button" id="btnAddExpense" class="btn-secondary">+ Catat Pengeluaran</button>
+            <button type="button" id="btnExportExcel" class="btn-primary">Unduh Rekap Excel</button>
+          </div>
+        </div>
+
+        <section class="vault-box" aria-label="Brankas Data Sendiri">
+          <div class="section-head">
+            <h2>Brankas Data Sendiri</h2>
+            <span class="pill pill-safe">100% di HP Anda</span>
+          </div>
+          <p class="vault-desc">
+            Data tersimpan di HP sendiri. Simpan 1 file cadangan ke WA sendiri atau Google Drive agar aman saat ganti HP.
+          </p>
+          <div class="vault-actions">
+            <button type="button" id="btnBackupData" class="btn-primary">Simpan Cadangan (1 Klik)</button>
+            <button type="button" id="btnRestoreTrigger" class="btn-secondary">Pulihkan Data</button>
+            <input type="file" id="restoreFileInput" accept=".json,application/json" hidden>
+          </div>
+          <p id="lastBackupText" class="muted-text vault-meta">Belum pernah dicadangkan</p>
+        </section>
+
+        <section class="ledger-section" aria-label="Riwayat Transaksi">
+          <div class="section-head">
+            <h2>Riwayat Transaksi</h2>
+            <span id="ledgerCountBadge" class="muted-text">0 catatan</span>
+          </div>
+          <div id="ledgerList" class="ledger-list"></div>
+        </section>
+      </section>
+
+      <!-- LAYAR 3: PENGATURAN KOS & TEMPLATE WA -->
+      <section id="viewSettings" class="view-panel" aria-label="Pengaturan Kos">
+        <form id="settingsForm" class="settings-box">
+          <h2>Identitas Kos &amp; Rekening</h2>
+          <p class="vault-desc">Otomatis muncul di pesan tagihan WA dan kartu kwitansi gambar.</p>
+
+          <label class="field">
+            <span>Nama Kos / Kontrakan</span>
+            <input type="text" id="setKosName" maxlength="60" required placeholder="Contoh: Kos Melati">
+          </label>
+
+          <label class="field">
+            <span>Alamat Singkat (muncul di kwitansi)</span>
+            <input type="text" id="setKosAddress" maxlength="90" placeholder="Contoh: Jl. Mawar No. 12, Yogyakarta">
+          </label>
+
+          <label class="field">
+            <span>Nomor Rekening / E-Wallet</span>
+            <input type="text" id="setBankInfo" maxlength="90" placeholder="Contoh: BCA 1234567890 a.n. Ibu Sari">
+          </label>
+
+          <label class="field">
+            <span>Kalimat Tagihan WA Sopan</span>
+            <textarea id="setWaTemplate" rows="5"></textarea>
+            <small class="field-hint">Variabel otomatis: {nama}, {kamar}, {nominal}, {jatuh_tempo}, {rekening}, {kos}</small>
+          </label>
+
+          <button type="submit" class="btn-primary btn-full">Simpan Pengaturan</button>
+        </form>
+
+        <section class="settings-box danger-zone">
+          <h2>Data Contoh &amp; Uji Coba</h2>
+          <p class="vault-desc">Kembalikan 10 kamar contoh untuk latihan atau rekaman video demo.</p>
+          <div class="vault-actions">
+            <button type="button" id="btnResetDemo" class="btn-secondary">Muat Ulang Data Contoh</button>
+            <button type="button" id="btnClearAll" class="btn-danger-outline">Kosongkan Semua Data</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Menu Utama">
+      <button type="button" class="nav-item is-active" data-view="viewRooms">
+        <span class="nav-icon" aria-hidden="true">🏠</span>
+        <span>Kamar</span>
+      </button>
+      <button type="button" class="nav-item" data-view="viewFinance">
+        <span class="nav-icon" aria-hidden="true">📒</span>
+        <span>Keuangan</span>
+      </button>
+      <button type="button" class="nav-item" data-view="viewSettings">
+        <span class="nav-icon" aria-hidden="true">⚙️</span>
+        <span>Pengaturan</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL 1: DETAIL KAMAR & AKSI CEPAT -->
+  <div id="modalRoomDetail" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="detailRoomTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h3 id="detailRoomTitle">Kamar 101</h3>
+          <p id="detailRoomSub" class="muted-text">Bulanan · Rp 850.000</p>
+        </div>
+        <button type="button" class="btn-close" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <div id="detailRoomBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: TAMBAH / EDIT KAMAR & PENYEWA -->
+  <div id="modalRoomForm" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="roomFormTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="roomFormTitle">Tambah Kamar</h3>
+        <button type="button" class="btn-close" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <form id="roomForm" class="modal-body">
+        <input type="hidden" id="rfId">
+        <div class="field-row">
+          <label class="field">
+            <span>Nomor / Nama Kamar</span>
+            <input type="text" id="rfNumber" required maxlength="24" placeholder="101 / A1">
+          </label>
+          <label class="field">
+            <span>Tipe Sewa</span>
+            <select id="rfBillingType">
+              <option value="bulanan">Bulanan</option>
+              <option value="mingguan">Mingguan</option>
+              <option value="harian">Harian</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Tarif Sewa (Rp)</span>
+            <input type="number" id="rfPrice" required min="0" step="1000" placeholder="850000">
+          </label>
+          <label class="field">
+            <span>Status Kamar</span>
+            <select id="rfOccupied">
+              <option value="terisi">Terisi</option>
+              <option value="kosong">Kosong</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="tenantFieldsWrap">
+          <label class="field">
+            <span>Nama Penyewa</span>
+            <input type="text" id="rfTenantName" maxlength="60" placeholder="Contoh: Raka Pratama">
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>No. WhatsApp</span>
+              <input type="tel" id="rfTenantPhone" maxlength="20" placeholder="08123456789">
+            </label>
+            <label class="field">
+              <span>Jatuh Tempo Berikutnya</span>
+              <input type="date" id="rfDueDate">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Catatan Tambahan (Listrik / Parkir / Lainnya)</span>
+            <input type="text" id="rfNote" maxlength="100" placeholder="Contoh: +Rp 50rb parkir motor">
+          </label>
+        </div>
+
+        <div class="booking-fieldset">
+          <label class="check-row">
+            <input type="checkbox" id="rfHasBooking">
+            <span>Ada Booking / DP Bulan Depan (kamar tidak terkunci)</span>
+          </label>
+          <div id="bookingFieldsWrap" hidden>
+            <div class="field-row">
+              <label class="field">
+                <span>Nama Calon Penyewa</span>
+                <input type="text" id="rfBookingName" maxlength="50" placeholder="Contoh: Dika">
+              </label>
+              <label class="field">
+                <span>Nominal DP (Rp)</span>
+                <input type="number" id="rfBookingAmount" min="0" step="1000" placeholder="300000">
+              </label>
+            </div>
+            <label class="field">
+              <span>Rencana Tanggal Masuk</span>
+              <input type="date" id="rfBookingDate">
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary btn-full">Simpan Kamar</button>
+          <button type="button" id="btnDeleteRoom" class="btn-danger-outline btn-full" hidden>Hapus Kamar Ini</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CATAT PEMBAYARAN (LUNAS / CICIL / DP) -->
+  <div id="modalPayment" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="payModalTitle">Catat Pembayaran</h3>
+        <button type="button" class="btn-close" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <form id="paymentForm" class="modal-body">
+        <input type="hidden" id="pfRoomId">
+        <p id="pfRoomSummary" class="pay-context"></p>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Jenis Bayar</span>
+            <select id="pfType">
+              <option value="lunas">Lunas (geser jatuh tempo)</option>
+              <option value="cicil">Cicil / DP Sebagian</option>
+              <option value="tambahan">Biaya Lain (Listrik/Air)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Tanggal Bayar</span>
+            <input type="date" id="pfDate" required>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Nominal Diterima (Rp)</span>
+          <input type="number" id="pfAmount" required min="1000" step="1000">
+        </label>
+
+        <label class="field">
+          <span>Keterangan Kwitansi</span>
+          <input type="text" id="pfNote" maxlength="100" placeholder="Contoh: Sewa bulan Januari 2027">
+        </label>
+
+        <button type="submit" class="btn-primary btn-full">Simpan &amp; Buat Kwitansi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CATAT PENGELUARAN KOS -->
+  <div id="modalExpense" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="expModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="expModalTitle">Catat Pengeluaran Kos</h3>
+        <button type="button" class="btn-close" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <form id="expenseForm" class="modal-body">
+        <div class="field-row">
+          <label class="field">
+            <span>Kategori</span>
+            <select id="efCategory">
+              <option value="Listrik & Air">Listrik &amp; Air</option>
+              <option value="Perbaikan Kamar">Perbaikan Kamar</option>
+              <option value="WiFi / Internet">WiFi / Internet</option>
+              <option value="Sampah & Kebersihan">Sampah &amp; Kebersihan</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Tanggal</span>
+            <input type="date" id="efDate" required>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Nominal (Rp)</span>
+          <input type="number" id="efAmount" required min="1000" step="1000" placeholder="250000">
+        </label>
+
+        <label class="field">
+          <span>Catatan</span>
+          <input type="text" id="efNote" maxlength="100" placeholder="Contoh: Token listrik lorong & pompa air">
+        </label>
+
+        <button type="submit" class="btn-primary btn-full">Simpan Pengeluaran</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: PRATINJAU KWITANSI GAMBAR -->
+  <div id="modalReceipt" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="receiptModalTitle">Kwitansi Siap Kirim</h3>
+        <button type="button" class="btn-close" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body receipt-body">
+        <canvas id="receiptCanvas" width="720" height="920" class="receipt-canvas"></canvas>
+        <div class="vault-actions">
+          <button type="button" id="btnShareReceipt" class="btn-primary">Bagikan ke WA</button>
+          <button type="button" id="btnDownloadReceipt" class="btn-secondary">Simpan Gambar</button>
+        </div>
+        <p id="receiptShareHint" class="muted-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="receipt.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
