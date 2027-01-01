@@ -108,13 +108,20 @@
       urgentList.innerHTML = dueRooms
         .map(({ room, st }) => {
           const waUrl = R.buildWaBillingUrl(room, state.settings);
+          const isUrgentRed = st.code === "telat" || st.daysLeft === 0;
+          const rowCls = isUrgentRed ? "is-telat" : "is-segera";
+          const btnCls = isUrgentRed ? "btn-wa-mini" : "btn-wa-mini is-soft";
+          const btnLabel = isUrgentRed ? "Tagih WA" : "Ingatkan";
           return `
-            <div class="urgent-row">
+            <div class="urgent-row ${rowCls}">
               <div class="urgent-info">
                 <div class="urgent-title">Kamar ${esc(room.number)} · ${esc(room.tenantName || "Penyewa")}</div>
-                <div class="urgent-meta">${esc(st.label)} · ${esc(D.formatRupiah(room.price))}</div>
+                <div class="urgent-meta-row">
+                  <span class="pill ${esc(st.pillClass)}">${esc(st.label)}</span>
+                  <strong class="urgent-amount">${esc(D.formatRupiah(room.price))}</strong>
+                </div>
               </div>
-              <a class="btn-wa-mini" href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" data-wa-room="${esc(room.id)}">Tagih WA</a>
+              <a class="${btnCls}" href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" data-wa-room="${esc(room.id)}">${btnLabel}</a>
             </div>
           `;
         })
@@ -190,8 +197,8 @@
       else totalOut += Number(tx.amount) || 0;
     });
 
-    $("finTotalIn").textContent = D.formatRupiah(totalIn);
-    $("finTotalOut").textContent = D.formatRupiah(totalOut);
+    $("finTotalIn").textContent = `${totalIn > 0 ? "+" : ""}${D.formatRupiah(totalIn)}`;
+    $("finTotalOut").textContent = `${totalOut > 0 ? "-" : ""}${D.formatRupiah(totalOut)}`;
     $("finNet").textContent = D.formatRupiah(totalIn - totalOut);
     $("ledgerCountBadge").textContent = `${visibleTx.length} catatan`;
     $("lastBackupText").textContent = state.lastBackupAt
@@ -214,7 +221,7 @@
           ? `<button type="button" class="btn-link-mini" data-show-receipt="${esc(tx.id)}">Lihat Kwitansi</button>`
           : "";
         return `
-          <div class="ledger-row">
+          <div class="ledger-row ${isIn ? "is-in" : "is-out"}">
             <div class="ledger-main">
               <div class="ledger-title">${esc(title)}</div>
               <div class="ledger-sub">${esc(D.formatDateId(tx.date))} · ${esc(tx.note || tx.category)}</div>

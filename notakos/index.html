@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0F5132">
+  <meta name="theme-color" content="#1E3A5F">
   <title>NotaKos — Catatan Kos Ringan &amp; Offline</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -79,6 +79,10 @@
           <p class="period-note">Riwayat transaksi tidak dibatasi 3 bulan atau 1 tahun.</p>
 
           <div class="finance-grid">
+            <div class="fin-metric fin-net">
+              <span class="fin-label">Untung Bersih</span>
+              <strong id="finNet" class="fin-val">Rp 0</strong>
+            </div>
             <div class="fin-metric fin-in">
               <span class="fin-label">Pemasukan Sewa</span>
               <strong id="finTotalIn" class="fin-val">Rp 0</strong>
@@ -86,10 +90,6 @@
             <div class="fin-metric fin-out">
               <span class="fin-label">Pengeluaran Kos</span>
               <strong id="finTotalOut" class="fin-val">Rp 0</strong>
-            </div>
-            <div class="fin-metric fin-net">
-              <span class="fin-label">Untung Bersih</span>
-              <strong id="finNet" class="fin-val">Rp 0</strong>
             </div>
           </div>
 

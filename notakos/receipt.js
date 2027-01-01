@@ -75,28 +75,33 @@
     const W = canvas.width;
     const H = canvas.height;
 
-    ctx.fillStyle = "#F7F4EE";
+    ctx.fillStyle = "#EEF1F6";
     ctx.fillRect(0, 0, W, H);
 
-    // Kartu putih utama
-    drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 22);
+    // Kartu utama bergaya kuitansi buku kas resmi
+    drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 14);
     ctx.fillStyle = "#FFFFFF";
     ctx.fill();
     ctx.lineWidth = 2;
-    ctx.strokeStyle = "#DCD5C7";
+    ctx.strokeStyle = "#94A3B8";
     ctx.stroke();
 
-    // Header Hijau Zamrud
+    // Header Biru Tinta Folio dengan garis ganda bawah
     ctx.save();
-    drawRoundedRect(ctx, 28, 28, W - 56, 178, 22);
+    drawRoundedRect(ctx, 28, 28, W - 56, 178, 14);
     ctx.clip();
-    ctx.fillStyle = "#0F5132";
+    ctx.fillStyle = "#1E3A5F";
     ctx.fillRect(28, 28, W - 56, 178);
     ctx.restore();
-    ctx.fillStyle = "#0F5132";
+    ctx.fillStyle = "#1E3A5F";
     ctx.fillRect(28, 176, W - 56, 30);
 
-    ctx.fillStyle = "#A7F3D0";
+    // Garis aksen ganda ala kepala kuitansi resmi
+    ctx.fillStyle = "#93C5FD";
+    ctx.fillRect(28, 206, W - 56, 3);
+    ctx.fillRect(28, 212, W - 56, 2);
+
+    ctx.fillStyle = "#BFDBFE";
     ctx.font = "bold 20px 'Segoe UI', Arial, sans-serif";
     ctx.fillText("KWITANSI PEMBAYARAN KOS", 64, 82);
 
@@ -104,25 +109,26 @@
     ctx.font = "bold 38px 'Segoe UI', Arial, sans-serif";
     ctx.fillText((settings.kosName || "NotaKos").slice(0, 26), 64, 134);
 
-    ctx.fillStyle = "#D1FAE5";
+    ctx.fillStyle = "#DBEAFE";
     ctx.font = "20px 'Segoe UI', Arial, sans-serif";
     ctx.fillText((settings.kosAddress || "Catatan Resmi Pembayaran Sewa").slice(0, 48), 64, 174);
 
     // Nomor kwitansi & tanggal
     const receiptNo = `KW-${String(tx.id || "001").replace(/[^a-zA-Z0-9]/g, "").slice(-6).toUpperCase()}`;
-    ctx.fillStyle = "#475551";
-    ctx.font = "20px 'Segoe UI', Arial, sans-serif";
-    ctx.fillText(`No. Bukti: ${receiptNo}`, 64, 250);
+    ctx.fillStyle = "#475569";
+    ctx.font = "bold 20px Consolas, 'Segoe UI', monospace";
+    ctx.fillText(`No. Bukti: ${receiptNo}`, 64, 254);
     ctx.textAlign = "right";
-    ctx.fillText(`Tanggal: ${D.formatDateId(tx.date)}`, W - 64, 250);
+    ctx.font = "20px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(`Tanggal: ${D.formatDateId(tx.date)}`, W - 64, 254);
     ctx.textAlign = "left";
 
     // Garis pemisah putus-putus
     ctx.setLineDash([8, 6]);
-    ctx.strokeStyle = "#DCD5C7";
+    ctx.strokeStyle = "#94A3B8";
     ctx.beginPath();
-    ctx.moveTo(64, 274);
-    ctx.lineTo(W - 64, 274);
+    ctx.moveTo(64, 278);
+    ctx.lineTo(W - 64, 278);
     ctx.stroke();
     ctx.setLineDash([]);
 
@@ -132,13 +138,13 @@
       ["Kamar", tx.roomNumber ? `Kamar ${tx.roomNumber}` : "-"],
       ["Kategori", tx.category || "Sewa Kos"],
     ];
-    let curY = 326;
+    let curY = 330;
     details.forEach(([label, val]) => {
-      ctx.fillStyle = "#475551";
+      ctx.fillStyle = "#475569";
       ctx.font = "22px 'Segoe UI', Arial, sans-serif";
       ctx.fillText(label, 64, curY);
 
-      ctx.fillStyle = "#18221F";
+      ctx.fillStyle = "#0F172A";
       ctx.font = "bold 24px 'Segoe UI', Arial, sans-serif";
       ctx.textAlign = "right";
       ctx.fillText(String(val).slice(0, 28), W - 64, curY);
@@ -147,29 +153,29 @@
     });
 
     // Catatan
-    ctx.fillStyle = "#475551";
+    ctx.fillStyle = "#475569";
     ctx.font = "22px 'Segoe UI', Arial, sans-serif";
     ctx.fillText("Keterangan", 64, curY);
     curY += 32;
-    ctx.fillStyle = "#18221F";
+    ctx.fillStyle = "#0F172A";
     ctx.font = "22px 'Segoe UI', Arial, sans-serif";
     curY = wrapCanvasText(ctx, tx.note || "Pembayaran sewa kos", 64, curY, W - 128, 32);
 
-    // Kotak nominal besar
+    // Kotak nominal besar tinta biru
     const boxY = Math.max(curY + 20, 560);
-    drawRoundedRect(ctx, 64, boxY, W - 128, 128, 16);
-    ctx.fillStyle = "#E3F1EA";
+    drawRoundedRect(ctx, 64, boxY, W - 128, 128, 10);
+    ctx.fillStyle = "#E8F0FA";
     ctx.fill();
     ctx.lineWidth = 2;
-    ctx.strokeStyle = "#86EFAC";
+    ctx.strokeStyle = "#93C5FD";
     ctx.stroke();
 
-    ctx.fillStyle = "#0F5132";
+    ctx.fillStyle = "#1E3A5F";
     ctx.font = "bold 20px 'Segoe UI', Arial, sans-serif";
     ctx.fillText("NOMINAL DITERIMA", 92, boxY + 42);
 
-    ctx.fillStyle = "#0F5132";
-    ctx.font = "bold 46px 'Segoe UI', Arial, sans-serif";
+    ctx.fillStyle = "#1E3A5F";
+    ctx.font = "bold 44px Consolas, 'Segoe UI', monospace";
     ctx.fillText(D.formatRupiah(tx.amount), 92, boxY + 100);
 
     // Stempel status
@@ -178,7 +184,7 @@
     ctx.save();
     ctx.translate(W - 148, boxY + 64);
     ctx.rotate(-0.14);
-    drawRoundedRect(ctx, -78, -28, 156, 56, 10);
+    drawRoundedRect(ctx, -78, -28, 156, 56, 8);
     ctx.lineWidth = 4;
     ctx.strokeStyle = isLunas ? "#166534" : "#92400E";
     ctx.stroke();
@@ -191,10 +197,10 @@
 
     // Footer rekening & penutup
     const footY = boxY + 168;
-    ctx.fillStyle = "#475551";
+    ctx.fillStyle = "#475569";
     ctx.font = "20px 'Segoe UI', Arial, sans-serif";
     ctx.fillText("Rekening / Tujuan Pembayaran:", 64, footY);
-    ctx.fillStyle = "#18221F";
+    ctx.fillStyle = "#0F172A";
     ctx.font = "bold 22px 'Segoe UI', Arial, sans-serif";
     ctx.fillText((settings.bankInfo || "-").slice(0, 44), 64, footY + 34);
 
